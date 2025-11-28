@@ -1,0 +1,6 @@
+# This file ensures the public directory is tracked by git
+# Add your static assets here:
+# - favicon.ico
+# - og-image.jpg (1200x630 recommended)
+# - cv.pdf
+# - Any other static files

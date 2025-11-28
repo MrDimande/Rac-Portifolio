@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-dark-900 text-white font-sans antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(ellipse at top, rgba(217, 70, 239, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(34, 211, 238, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-primary-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-600/50 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500/70;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-500;
+  }
+
+  .glass-card-hover:hover {
+    @apply bg-white/10 border-white/20 transform -translate-y-1;
+    box-shadow: 
+      0 20px 60px rgba(217, 70, 239, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #f0abfc 0%, #d946ef 25%, #8b5cf6 50%, #22d3ee 100%);
+  }
+
+  .gradient-text-hover {
+    @apply gradient-text bg-[length:200%_200%] animate-gradient-x;
+  }
+
+  /* Glowing border */
+  .glow-border {
+    @apply relative;
+  }
+
+  .glow-border::before {
+    content: '';
+    @apply absolute -inset-0.5 rounded-2xl opacity-0 transition-opacity duration-500;
+    background: linear-gradient(135deg, #d946ef, #8b5cf6, #22d3ee);
+    filter: blur(10px);
+    z-index: -1;
+  }
+
+  .glow-border:hover::before {
+    @apply opacity-50;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply relative px-8 py-4 rounded-xl font-medium overflow-hidden;
+    @apply bg-gradient-to-r from-primary-500 via-primary-600 to-accent-violet;
+    @apply text-white shadow-glow-md;
+    @apply transition-all duration-300;
+    background-size: 200% 100%;
+  }
+
+  .btn-primary:hover {
+    @apply shadow-glow-lg transform -translate-y-0.5;
+    background-position: 100% 0;
+  }
+
+  .btn-secondary {
+    @apply relative px-8 py-4 rounded-xl font-medium;
+    @apply bg-white/5 backdrop-blur-sm border border-white/20;
+    @apply text-white;
+    @apply transition-all duration-300;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-white/10 border-primary-400/50 shadow-glow-sm;
+  }
+
+  /* Neon effect */
+  .neon-line {
+    @apply h-0.5 bg-gradient-to-r from-transparent via-primary-500 to-transparent;
+    box-shadow: 0 0 10px rgba(217, 70, 239, 0.5);
+  }
+
+  .neon-dot {
+    @apply w-3 h-3 rounded-full bg-primary-400;
+    box-shadow: 
+      0 0 10px rgba(217, 70, 239, 0.8),
+      0 0 20px rgba(217, 70, 239, 0.5),
+      0 0 40px rgba(217, 70, 239, 0.3);
+  }
+
+  /* Section styles */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-20 lg:py-32;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-4;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-400 max-w-2xl;
+  }
+}
+
+@layer utilities {
+  /* Text shadow for glow effect */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(217, 70, 239, 0.5);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  }
+
+  /* Mask for fade effects */
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  /* Particle background */
+  .particles-bg {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+  }
+
+  /* Responsive hide utilities */
+  .hide-on-mobile {
+    @apply hidden sm:block;
+  }
+
+  .show-on-mobile {
+    @apply block sm:hidden;
+  }
+}
